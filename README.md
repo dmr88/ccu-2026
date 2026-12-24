@@ -48,7 +48,7 @@
 
 ```bash
 # 1. Клонировать репозиторий
-git clone https://github.com/<organization>/interiorhub.git
+git clone https://github.com/artifaxus/conspiracy-theorists-team.git interiorhub
 cd interiorhub
 
 # 2. Создать файл окружения
@@ -76,6 +76,8 @@ docker compose exec app npm run build    # или npm run dev для разра�
 | Админ-панель | http://localhost:8080/admin |
 | Mailpit (входящие письма) | http://localhost:8025 |
 | MySQL | localhost:3306 |
+
+Кроме `app`, `nginx`, `mysql` и `mailpit` поднимаются `queue` (обработчик очереди) и `scheduler` (планировщик). До шага 4 они перезапускаются, потому что ещё нет `vendor/`: это нормально. Порты и UID пользователя в контейнере меняются в `.env` (`APP_PORT`, `FORWARD_DB_PORT`, `DOCKER_UID` и т. д.). На Linux укажите в `DOCKER_UID` и `DOCKER_GID` свои значения из `id -u` и `id -g`, чтобы файлы, созданные в контейнере, принадлежали вам.
 
 ## Запуск без Docker
 
@@ -127,7 +129,7 @@ php artisan schedule:work       # в отдельном терминале: пе
 
 ```bash
 php artisan migrate:fresh --seed     # пересоздать БД с демо-данными
-php artisan test                     # запустить тесты
+php artisan test                     # запустить тесты (на SQLite в памяти, рабочую БД не трогают)
 ./vendor/bin/pint                    # привести код к единому стилю
 php artisan rating:recalculate       # пересчитать рейтинг дизайнеров вручную
 php artisan tops:recalculate         # пересчитать топ недели и месяца
